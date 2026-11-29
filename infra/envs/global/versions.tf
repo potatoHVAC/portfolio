@@ -21,7 +21,7 @@ provider "aws" {
   }
 }
 
-# ACM certificates for CloudFront and the Route 53 Domains API are us-east-1
+# ACM certificates for CloudFront are us-east-1
 # only. Unused in this stack today; declared so every stack has one shape.
 provider "aws" {
   alias  = "us_east_1"

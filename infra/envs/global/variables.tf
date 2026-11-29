@@ -3,6 +3,12 @@ variable "region" {
   default = "us-west-2"
 }
 
+variable "public_domains" {
+  description = "Domains given a public hosted zone. Registration happens outside OpenTofu; point the registrar at the zone's name_servers output."
+  type        = set(string)
+  default     = []
+}
+
 variable "alert_email" {
   description = <<-DESC
     Where budget alerts go. Optional — everything else applies without it.
