@@ -30,9 +30,7 @@ module "site" {
   compute     = "lambda"
   domain_name = var.domain_name
 
-  hosted_zone_id = data.terraform_remote_state.global.outputs.hosted_zones[
-    "speerd.com"
-  ].zone_id
+  hosted_zone_id = var.zone_name == null ? null : data.terraform_remote_state.global.outputs.hosted_zones[var.zone_name].zone_id
 
   image_uri = "${data.terraform_remote_state.bootstrap.outputs.dev_ecr_repository_url}@${var.bootstrap_image_digest}"
 

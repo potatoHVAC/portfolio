@@ -23,5 +23,5 @@ output "function_url" {
 }
 
 output "site_url" {
-  value = "https://${var.domain_name}"
+  value = "https://${coalesce(var.domain_name, aws_cloudfront_distribution.site.domain_name)}"
 }

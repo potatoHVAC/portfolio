@@ -15,8 +15,9 @@ variable "compute" {
 }
 
 variable "domain_name" {
-  description = "Primary hostname. Also the certificate's common name."
+  description = "Primary hostname and certificate common name. Null serves on the distribution's cloudfront.net hostname with no certificate or DNS."
   type        = string
+  default     = null
 }
 
 variable "media_bucket_regional_domain_name" {
@@ -33,11 +34,22 @@ variable "subject_alternative_names" {
   description = "Extra hostnames on the certificate and the distribution."
   type        = list(string)
   default     = []
+
+  validation {
+    condition     = var.domain_name != null || length(var.subject_alternative_names) == 0
+    error_message = "subject_alternative_names needs domain_name."
+  }
 }
 
 variable "hosted_zone_id" {
-  description = "Route 53 zone holding the hostname and the validation records."
+  description = "Route 53 zone holding the hostname and the validation records. Required with domain_name."
   type        = string
+  default     = null
+
+  validation {
+    condition     = var.domain_name == null || var.hosted_zone_id != null
+    error_message = "domain_name needs hosted_zone_id."
+  }
 }
 
 variable "image_uri" {

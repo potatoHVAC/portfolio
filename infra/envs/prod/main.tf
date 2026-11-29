@@ -29,11 +29,9 @@ module "site" {
   environment               = "prod"
   compute                   = "lambda"
   domain_name               = var.domain_name
-  subject_alternative_names = ["www.speerd.com"]
+  subject_alternative_names = ["www.${var.domain_name}"]
 
-  hosted_zone_id = data.terraform_remote_state.global.outputs.hosted_zones[
-    "speerd.com"
-  ].zone_id
+  hosted_zone_id = data.terraform_remote_state.global.outputs.hosted_zones[var.zone_name].zone_id
 
   image_uri = "${data.terraform_remote_state.bootstrap.outputs.prod_ecr_repository_url}@${var.bootstrap_image_digest}"
 

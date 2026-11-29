@@ -3,6 +3,7 @@
 # environment cannot touch another.
 resource "aws_acm_certificate" "site" {
   provider = aws.us_east_1
+  count    = local.custom_domain ? 1 : 0
 
   domain_name               = var.domain_name
   subject_alternative_names = var.subject_alternative_names
@@ -15,7 +16,7 @@ resource "aws_acm_certificate" "site" {
 
 resource "aws_route53_record" "validation" {
   for_each = {
-    for option in aws_acm_certificate.site.domain_validation_options :
+    for option in try(aws_acm_certificate.site[0].domain_validation_options, []) :
     option.domain_name => option
   }
 
@@ -32,7 +33,8 @@ resource "aws_route53_record" "validation" {
 
 resource "aws_acm_certificate_validation" "site" {
   provider = aws.us_east_1
+  count    = local.custom_domain ? 1 : 0
 
-  certificate_arn         = aws_acm_certificate.site.arn
+  certificate_arn         = aws_acm_certificate.site[0].arn
   validation_record_fqdns = [for record in aws_route53_record.validation : record.fqdn]
 }

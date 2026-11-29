@@ -4,8 +4,13 @@ variable "region" {
 }
 
 variable "domain_name" {
-  type    = string
-  default = "speerd.com"
+  description = "Apex hostname. www.<domain_name> is added as an alternative name."
+  type        = string
+}
+
+variable "zone_name" {
+  description = "Hosted zone in the global state that holds domain_name."
+  type        = string
 }
 
 variable "bootstrap_image_digest" {
@@ -14,7 +19,6 @@ variable "bootstrap_image_digest" {
     alias afterwards and ignore_changes keeps apply from moving it back.
   DESC
   type        = string
-  default     = "sha256:0058c56231ea3e49374e6905d12304f7484ea9634cbb2d657bccdd0c5fb3ff45"
 }
 
 variable "secret_parameter_name" {
