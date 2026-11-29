@@ -122,3 +122,28 @@ run "exact_cloudfront_delivery_policy" {
     error_message = "The media-access state must never grant access to the originals bucket."
   }
 }
+
+run "dev_only_before_prod_exists" {
+  command = plan
+
+  providers = {
+    aws = aws.mock
+  }
+
+  override_data {
+    target = data.terraform_remote_state.prod
+    values = {
+      outputs = {}
+    }
+  }
+
+  assert {
+    condition = toset(one([
+      for statement in jsondecode(aws_s3_bucket_policy.delivery.policy).Statement :
+      statement if statement.Sid == "AllowCloudFrontRead"
+      ]).Condition.StringEquals["AWS:SourceArn"]) == toset([
+      "arn:aws:cloudfront::123456789012:distribution/EDEVEXAMPLE",
+    ])
+    error_message = "Without a prod state, only the dev distribution may read media."
+  }
+}

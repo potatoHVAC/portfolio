@@ -23,7 +23,7 @@ variable "state_bucket_name" {
     account ID.
   DESC
   type        = string
-  default     = "speerd-portfolio-tfstate"
+  default     = "speerd-portfolio-state"
 }
 
 variable "dev_image_retention_count" {

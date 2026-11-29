@@ -2,7 +2,7 @@ data "terraform_remote_state" "bootstrap" {
   backend = "s3"
 
   config = {
-    bucket = "speerd-portfolio-tfstate"
+    bucket = "speerd-portfolio-state"
     key    = "bootstrap/terraform.tfstate"
     region = "us-west-2"
   }
@@ -12,7 +12,7 @@ data "terraform_remote_state" "global" {
   backend = "s3"
 
   config = {
-    bucket = "speerd-portfolio-tfstate"
+    bucket = "speerd-portfolio-state"
     key    = "global/terraform.tfstate"
     region = "us-west-2"
   }
@@ -30,9 +30,7 @@ module "site" {
   compute     = "lambda"
   domain_name = var.domain_name
 
-  hosted_zone_id = data.terraform_remote_state.global.outputs.hosted_zones[
-    "speerd.com"
-  ].zone_id
+  hosted_zone_id = var.zone_name == null ? null : data.terraform_remote_state.global.outputs.hosted_zones[var.zone_name].zone_id
 
   image_uri = "${data.terraform_remote_state.bootstrap.outputs.dev_ecr_repository_url}@${var.bootstrap_image_digest}"
 

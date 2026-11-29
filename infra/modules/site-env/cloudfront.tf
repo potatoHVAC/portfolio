@@ -5,7 +5,9 @@ locals {
   # https://<id>.lambda-url.<region>.on.aws/ -> host only
   origin_domain_name = trimsuffix(trimprefix(aws_lambda_function_url.live.function_url, "https://"), "/")
 
-  aliases = concat([var.domain_name], var.subject_alternative_names)
+  custom_domain = var.domain_name != null
+  aliases       = local.custom_domain ? concat([var.domain_name], var.subject_alternative_names) : []
+  label         = coalesce(var.domain_name, local.name)
 }
 
 # Managed policies rather than hand-rolled ones: AWS maintains them and the
@@ -69,7 +71,7 @@ resource "aws_cloudfront_function" "viewer_request" {
 
   name    = "${local.name}-viewer-request"
   runtime = "cloudfront-js-2.0"
-  comment = "Basic auth gate for ${var.domain_name}."
+  comment = "Basic auth gate for ${local.label}."
   publish = true
 
   key_value_store_associations = [var.edge_kvs_arn]
@@ -82,7 +84,7 @@ resource "aws_cloudfront_function" "viewer_request" {
 
 resource "aws_cloudfront_response_headers_policy" "site" {
   name    = local.name
-  comment = "Security headers for ${var.domain_name}."
+  comment = "Security headers for ${local.label}."
 
   security_headers_config {
     # override: Rails sets its own HSTS under force_ssl. One header, ours.
@@ -233,9 +235,11 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
+  # The default *.cloudfront.net certificate accepts only TLSv1 as its minimum.
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
-    ssl_support_method       = "sni-only"
-    minimum_protocol_version = "TLSv1.2_2021"
+    cloudfront_default_certificate = !local.custom_domain
+    acm_certificate_arn            = local.custom_domain ? aws_acm_certificate_validation.site[0].certificate_arn : null
+    ssl_support_method             = local.custom_domain ? "sni-only" : null
+    minimum_protocol_version       = local.custom_domain ? "TLSv1.2_2021" : "TLSv1"
   }
 }

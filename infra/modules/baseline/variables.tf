@@ -12,7 +12,7 @@ variable "trail_name" {
 variable "cloudtrail_bucket_name" {
   description = "Globally unique bucket for trail logs. Carries no account ID."
   type        = string
-  default     = "speerd-portfolio-cloudtrail"
+  default     = "speerd-portfolio-trail"
 }
 
 variable "log_retention_days" {

@@ -7,7 +7,7 @@
 # not of workflow discipline.
 #
 # `tofu apply` is NOT a CI action. Infrastructure is applied by a human with the
-# `steep` credentials; CI plans and deploys images. There is deliberately no
+# `speerd` SSO profile; CI plans and deploys images. There is deliberately no
 # apply role here.
 
 data "aws_caller_identity" "current" {}
