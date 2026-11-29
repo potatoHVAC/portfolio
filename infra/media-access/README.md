@@ -18,7 +18,7 @@ Apply producing states before this consuming state:
 4. `infra/media-access`
 
 The backend key is `media-access/terraform.tfstate` in
-`speerd-portfolio-tfstate`.
+`speerd-portfolio-state`.
 
 ## Use
 

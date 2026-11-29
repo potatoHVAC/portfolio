@@ -15,7 +15,7 @@ in the parent `speerd` repository.
 | **`dev/portfolio` and `prod/portfolio`** | ECR repositories. They are here rather than in `global` because compute cannot be created until its image repository exists. |
 
 `tofu apply` is **not** a CI action. Infrastructure is applied by a human with
-the `steep` credentials; CI plans and deploys images. There is no apply role.
+the `speerd` SSO profile; CI plans and deploys images. There is no apply role.
 
 ## First apply — one time, in this order
 
@@ -39,7 +39,7 @@ rm -f terraform.tfstate terraform.tfstate.backup
 `*.tfstate` and `*.tfstate.*` are gitignored at the repository root. **Never
 commit the local state file** — between steps 1 and 3 it is the only copy.
 
-If `speerd-portfolio-tfstate` is already taken globally, change
+If `speerd-portfolio-state` is already taken globally, change
 `var.state_bucket_name` **and** the literal in `backend.tf`; backend blocks
 cannot take variables, which is also why the name deliberately does not embed
 the account ID.

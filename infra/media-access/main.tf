@@ -2,7 +2,7 @@ data "terraform_remote_state" "global" {
   backend = "s3"
 
   config = {
-    bucket = "speerd-portfolio-tfstate"
+    bucket = "speerd-portfolio-state"
     key    = "global/terraform.tfstate"
     region = "us-west-2"
   }
@@ -12,7 +12,7 @@ data "terraform_remote_state" "dev" {
   backend = "s3"
 
   config = {
-    bucket = "speerd-portfolio-tfstate"
+    bucket = "speerd-portfolio-state"
     key    = "dev/terraform.tfstate"
     region = "us-west-2"
   }
@@ -22,7 +22,7 @@ data "terraform_remote_state" "prod" {
   backend = "s3"
 
   config = {
-    bucket = "speerd-portfolio-tfstate"
+    bucket = "speerd-portfolio-state"
     key    = "prod/terraform.tfstate"
     region = "us-west-2"
   }
