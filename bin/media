@@ -89,7 +89,7 @@ run_ci_container() {
 }
 
 command_name="${1:-}"
-[[ -n "$command_name" ]] || fail "Usage: bin/media <check|ci|publish|verify-manifest|hydrate>"
+[[ -n "$command_name" ]] || fail "Usage: bin/media <check|ci|publish|restore|verify-manifest|hydrate>"
 
 require_command docker
 ensure_image
@@ -119,6 +119,15 @@ case "$command_name" in
     if [[ -n "$(git ls-files -- media-source public/media)" ]]; then
       fail "Source media and hydrated derivatives must not be tracked by Git"
     fi
+    SPEERD_MEDIA_ORIGINALS_BUCKET="$(resolve_bucket media_originals_bucket_name "${SPEERD_MEDIA_ORIGINALS_BUCKET:-}")"
+    SPEERD_MEDIA_DELIVERY_BUCKET="$(resolve_bucket media_delivery_bucket_name "${SPEERD_MEDIA_DELIVERY_BUCKET:-}")"
+    export SPEERD_MEDIA_ORIGINALS_BUCKET SPEERD_MEDIA_DELIVERY_BUCKET
+    run_container true "$@"
+    ;;
+  restore)
+    require_command tofu
+    [[ -d media-source ]] || fail "media-source/ does not exist"
+    [[ -d public/media ]] || fail "public/media/ does not exist; run bin/media hydrate first"
     SPEERD_MEDIA_ORIGINALS_BUCKET="$(resolve_bucket media_originals_bucket_name "${SPEERD_MEDIA_ORIGINALS_BUCKET:-}")"
     SPEERD_MEDIA_DELIVERY_BUCKET="$(resolve_bucket media_delivery_bucket_name "${SPEERD_MEDIA_DELIVERY_BUCKET:-}")"
     export SPEERD_MEDIA_ORIGINALS_BUCKET SPEERD_MEDIA_DELIVERY_BUCKET
