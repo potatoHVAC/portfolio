@@ -115,6 +115,7 @@ bin/media publish video media-source/rings/home/demo.mp4 \
 bin/media verify-manifest
 bin/media verify-manifest --remote https://speerd.com
 bin/media hydrate
+bin/media restore
 ```
 
 `bin/media ci` is credential-free. It runs the pinned ESLint and binary-backed
@@ -130,6 +131,13 @@ with changed bytes or accessibility content requires `--replace`. The command
 is additive: it does not scan a directory for publication or delete remote
 objects when a local file disappears. Source files and hydrated files under
 `public/media/` must never be committed.
+
+`bin/media restore` rebuilds both buckets from local files without changing the
+manifest: it archives every manifest asset's original from `media-source/` and
+uploads every derivative from a hydrated `public/media/`, checking each against
+the manifest's SHA-256 first. Objects already present are verified, not
+overwritten. Caption originals are not restorable. Live commands read session
+credentials from the `speerd` profile; run `aws sso login` when they expire.
 
 Video publication re-encodes H.264/AAC MP4 derivatives and a JPEG poster. Supply
 both `--start` and `--end` to publish a clip, or neither to publish the full

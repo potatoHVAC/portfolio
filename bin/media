@@ -62,17 +62,20 @@ run_container() {
   fi
 
   if [[ "$include_aws" == true ]]; then
+    require_command aws
     local aws_dir="$repo_root/../.aws"
-    [[ -r "$aws_dir/config" && -r "$aws_dir/credentials" ]] || fail "Repository-scoped AWS files are required"
+    [[ -r "$aws_dir/config" ]] || fail "Repository-scoped AWS config is required"
+    # SSO tokens live outside the repository; pass resolved session credentials by name only.
+    eval "$(AWS_CONFIG_FILE="$aws_dir/config" AWS_SHARED_CREDENTIALS_FILE="$aws_dir/credentials" \
+      aws configure export-credentials --profile speerd --format env)" \
+      || fail "No AWS session for profile speerd; run aws sso login"
     docker_args+=(
-      --env AWS_PROFILE=speerd
+      --env AWS_ACCESS_KEY_ID
+      --env AWS_SECRET_ACCESS_KEY
+      --env AWS_SESSION_TOKEN
       --env AWS_REGION=us-west-2
-      --env AWS_CONFIG_FILE=/aws/config
-      --env AWS_SHARED_CREDENTIALS_FILE=/aws/credentials
       --env "SPEERD_MEDIA_ORIGINALS_BUCKET=$SPEERD_MEDIA_ORIGINALS_BUCKET"
       --env "SPEERD_MEDIA_DELIVERY_BUCKET=$SPEERD_MEDIA_DELIVERY_BUCKET"
-      --mount "type=bind,source=$aws_dir/config,target=/aws/config,readonly"
-      --mount "type=bind,source=$aws_dir/credentials,target=/aws/credentials,readonly"
     )
   fi
 
