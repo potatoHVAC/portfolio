@@ -24,6 +24,12 @@ variable "bootstrap_image_digest" {
   type        = string
 }
 
+variable "memory_size" {
+  description = "New accounts cap Lambda memory at 512 MB until AWS lifts the restriction."
+  type        = number
+  default     = 512
+}
+
 variable "secret_parameter_name" {
   type    = string
   default = "/portfolio/secret_key_base"
