@@ -9,7 +9,7 @@ import { inspectVideo } from "./probe.js";
 import { resolveClipBounds, resolvePosterTime } from "./time.js";
 import { resolveRotation, transformVideo } from "./transform.js";
 
-const SOURCE_CONTENT_TYPES = {
+export const SOURCE_CONTENT_TYPES = {
   ".m4v": "video/mp4",
   ".mov": "video/quicktime",
   ".mp4": "video/mp4",

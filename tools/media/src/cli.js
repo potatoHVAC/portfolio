@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { checkMediaMetadata } from "./metadata.js";
 import { createManifestValidator, loadManifest } from "./manifest.js";
 import { publishImage } from "./publisher.js";
+import { restoreManifest } from "./restore.js";
 import { S3Store } from "./s3.js";
 import { assertNoTrackedMedia } from "./tracked.js";
 import { hydrateManifest, verifyRemoteManifest } from "./verify.js";
@@ -87,6 +88,24 @@ async function run() {
     return;
   }
 
+  if (command === "restore") {
+    const originalsBucket = process.env.SPEERD_MEDIA_ORIGINALS_BUCKET;
+    const deliveryBucket = process.env.SPEERD_MEDIA_DELIVERY_BUCKET;
+    if (!originalsBucket || !deliveryBucket) throw new Error("Media bucket configuration is missing");
+    const counts = await restoreManifest({
+      manifestPath,
+      validateManifest,
+      sourceRoot,
+      hydrateRoot,
+      store: new S3Store({ originalsBucket, deliveryBucket }),
+    });
+    process.stdout.write(
+      `Restored ${counts.originals} originals (${counts.originalsCreated} uploaded) and ` +
+        `${counts.derivatives} derivatives (${counts.derivativesCreated} uploaded).\n`,
+    );
+    return;
+  }
+
   if (command === "publish") {
     const [kind, inputPath, ...optionArguments] = arguments_;
     if (!inputPath || !["image", "video"].includes(kind)) {
@@ -160,7 +179,7 @@ async function run() {
     return;
   }
 
-  throw new Error("Usage: bin/media <check|ci|publish|verify-manifest|hydrate>");
+  throw new Error("Usage: bin/media <check|ci|publish|restore|verify-manifest|hydrate>");
 }
 
 run().catch((error) => fail(error.message));

@@ -5,7 +5,7 @@ import { loadManifest, writeManifestAtomic } from "./manifest.js";
 import { resolvePrimarySource } from "./paths.js";
 import { assertSourceUntracked } from "./tracked.js";
 
-const SOURCE_CONTENT_TYPES = {
+export const SOURCE_CONTENT_TYPES = {
   heif: "image/avif",
   jpeg: "image/jpeg",
   png: "image/png",
