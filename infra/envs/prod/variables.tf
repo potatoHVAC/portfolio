@@ -6,11 +6,13 @@ variable "region" {
 variable "domain_name" {
   description = "Apex hostname. www.<domain_name> is added as an alternative name."
   type        = string
+  default     = "speerd.co"
 }
 
 variable "zone_name" {
   description = "Hosted zone in the global state that holds domain_name."
   type        = string
+  default     = "speerd.co"
 }
 
 variable "bootstrap_image_digest" {

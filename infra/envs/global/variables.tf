@@ -6,7 +6,7 @@ variable "region" {
 variable "public_domains" {
   description = "Domains given a public hosted zone. Registration happens outside OpenTofu; point the registrar at the zone's name_servers output."
   type        = set(string)
-  default     = []
+  default     = ["speerd.co"]
 }
 
 variable "alert_email" {
