@@ -271,7 +271,7 @@ jobs:
       # media system revamp; `bin/media verify-manifest --remote` still runs by hand.
       - name: Verify public media delivery
         if: ${{ false }}
-        run: bin/media verify-manifest --remote https://speerd.com
+        run: bin/media verify-manifest --remote https://speerd.co
 
       - name: Write job summary
         if: always()

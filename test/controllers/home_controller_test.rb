@@ -17,8 +17,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   test "the home page publishes canonical and social metadata" do
     get root_url
 
-    assert_equal "https://speerd.com/", css_select("link[rel='canonical']").first["href"]
-    assert_equal "https://speerd.com/", css_select("meta[property='og:url']").first["content"]
+    assert_equal "https://speerd.co/", css_select("link[rel='canonical']").first["href"]
+    assert_equal "https://speerd.co/", css_select("meta[property='og:url']").first["content"]
     assert_equal "Light, costume, and metal — SPEERD", css_select("meta[property='og:title']").first["content"]
     assert_equal 1, css_select("a.skip-link[href='#main-content']").size
   end

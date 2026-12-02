@@ -8,7 +8,7 @@ The site showcases three areas of work:
 - Metalwork
 - LED artwork
 
-Website: [www.speerd.com](https://www.speerd.com)
+Website: [speerd.co](https://speerd.co)
 
 ## Repository layout
 
@@ -113,7 +113,7 @@ bin/media publish video media-source/rings/home/demo.mp4 \
 bin/media publish video media-source/rings/home/demo.mp4 \
   --title "Ring controls" --description "A demonstration shot sideways" --rotate 90
 bin/media verify-manifest
-bin/media verify-manifest --remote https://speerd.com
+bin/media verify-manifest --remote https://speerd.co
 bin/media hydrate
 bin/media restore
 ```
