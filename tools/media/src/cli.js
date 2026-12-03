@@ -81,7 +81,7 @@ async function run() {
   }
 
   if (command === "hydrate") {
-    const { remote = "https://speerd.com" } = parseRemoteOptions(arguments_);
+    const { remote = "https://speerd.co" } = parseRemoteOptions(arguments_);
     const manifest = await loadManifest(manifestPath, validateManifest);
     await hydrateManifest(manifest, remote, hydrateRoot);
     process.stdout.write("Manifest media hydrated.\n");

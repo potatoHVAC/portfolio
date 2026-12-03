@@ -1,5 +1,5 @@
 module ApplicationHelper
-  SITE_ORIGIN = "https://speerd.com"
+  SITE_ORIGIN = "https://speerd.co"
   NAVIGATION = [
     [ "LED Art", "/led-art" ],
     [ "Cosplay", "/cosplay" ],
