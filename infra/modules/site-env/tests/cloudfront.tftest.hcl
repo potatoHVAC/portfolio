@@ -152,6 +152,21 @@ run "public_media_behavior" {
     private     = false
   }
 
+  override_resource {
+    target = aws_acm_certificate.site
+    values = {
+      arn = "arn:aws:acm:us-east-1:123456789012:certificate/22222222-2222-2222-2222-222222222222"
+      domain_validation_options = [
+        {
+          domain_name           = "example.com"
+          resource_record_name  = "_validation.example.com"
+          resource_record_type  = "CNAME"
+          resource_record_value = "_value.acm-validations.aws"
+        }
+      ]
+    }
+  }
+
   assert {
     condition = (
       length(one([for behavior in aws_cloudfront_distribution.site.ordered_cache_behavior : behavior if behavior.path_pattern == "/media/*"]).function_association) == 0
