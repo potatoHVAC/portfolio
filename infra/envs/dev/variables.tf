@@ -6,13 +6,13 @@ variable "region" {
 variable "domain_name" {
   description = "Null serves on the distribution's cloudfront.net hostname."
   type        = string
-  default     = null
+  default     = "dev.speerd.co"
 }
 
 variable "zone_name" {
   description = "Hosted zone in the global state that holds domain_name. Required with domain_name."
   type        = string
-  default     = null
+  default     = "speerd.co"
 }
 
 variable "bootstrap_image_digest" {
@@ -22,12 +22,6 @@ variable "bootstrap_image_digest" {
     matters only at creation.
   DESC
   type        = string
-}
-
-variable "memory_size" {
-  description = "New accounts cap Lambda memory at 512 MB until AWS lifts the restriction."
-  type        = number
-  default     = 512
 }
 
 variable "secret_parameter_name" {
